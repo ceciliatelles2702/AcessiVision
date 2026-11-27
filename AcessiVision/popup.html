@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcessiVision</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho-logo">
+      <h1 class="titulo-acessivision" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+        AcessiVision
+      </h1>
+      <img
+        src="logo-acessivision.png"
+        alt="AcessiVision — acessibilidade para todos"
+        style="display:block;width:100%;max-width:280px;height:auto;margin:0 auto 8px;border-radius:12px;"
+      >
+      <p>Acessibilidade para todos</p>
+    </header>
+
+    <section class="analise">
+      <h2>Análise da página</h2>
+
+      <div class="estatisticas">
+        <div class="estatistica">
+          <strong id="totalImagens">--</strong>
+          <span>Imagens encontradas</span>
+        </div>
+        <div class="estatistica">
+          <strong id="semDescricao">--</strong>
+          <span>Sem atributo alt</span>
+        </div>
+      </div>
+
+      <button id="analisar" class="principal">
+        Analisar página
+      </button>
+      <p id="resultado" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="orientacao">
+      <h2>Orientação por voz</h2>
+
+      <p id="statusVoz" role="status" aria-live="polite">
+        A orientação por voz está disponível.
+      </p>
+
+      <button id="repetirOrientacao" class="principal">
+        Repetir orientação
+      </button>
+
+      <button id="pararOrientacao" class="secundario">
+        Parar orientação
+      </button>
+
+      <p class="atalho-ajuda">
+        Atalho para abrir a extensão: Ctrl + Shift + 9.
+      </p>
+    </section>
+
+    <section class="ferramentas">
+      <h2>Ferramentas de acessibilidade</h2>
+
+      <label class="opcao">
+        <span>Alto contraste</span>
+        <input type="checkbox" id="contraste">
+      </label>
+
+      <label class="opcao">
+        <span>Aumentar texto</span>
+        <input type="checkbox" id="fonte">
+      </label>
+
+      <label class="opcao">
+        <span>Destacar imagens</span>
+        <input type="checkbox" id="destaque">
+      </label>
+
+      <button id="restaurar" class="secundario">
+        Restaurar página
+      </button>
+    </section>
+
+    <section class="ampliacao">
+      <h2>Ampliação personalizada</h2>
+      <p class="ajuda-ampliacao">
+        Escolha o que deseja ampliar e ajuste o tamanho.
+      </p>
+
+      <label for="modoAmpliacao">Tipo de ampliação</label>
+      <select id="modoAmpliacao">
+        <option value="pagina">Ampliar página inteira</option>
+        <option value="texto">Ampliar somente textos</option>
+      </select>
+
+      <div class="controle-ampliacao">
+        <button
+          type="button"
+          id="diminuirAmpliacao"
+          class="botao-ajuste"
+          aria-label="Diminuir ampliação"
+        >−</button>
+
+        <output id="valorAmpliacao" for="nivelAmpliacao">100%</output>
+
+        <button
+          type="button"
+          id="aumentarAmpliacao"
+          class="botao-ajuste"
+          aria-label="Aumentar ampliação"
+        >+</button>
+      </div>
+
+      <input
+        type="range"
+        id="nivelAmpliacao"
+        min="100"
+        max="250"
+        step="10"
+        value="100"
+        aria-label="Nível de ampliação"
+      >
+
+      <div class="limites-ampliacao">
+        <span>100%</span>
+        <span>250%</span>
+      </div>
+
+      <button id="aplicarAmpliacao" class="principal">
+        Aplicar ampliação
+      </button>
+
+      <button id="limparAmpliacao" class="secundario">
+        Voltar para 100%
+      </button>
+
+      <p id="statusAmpliacao" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="descricao">
+      <h2>Descrição de imagens</h2>
+
+      <label for="listaImagens">Selecione uma imagem:</label>
+      <select id="listaImagens">
+        <option value="">Analise a página primeiro</option>
+      </select>
+
+      <button id="selecionar" class="principal">
+        Mostrar descrição
+      </button>
+
+      <p id="textoDescricao" role="status" aria-live="polite">
+        Nenhuma imagem selecionada.
+      </p>
+
+      <button id="ouvir" class="secundario" disabled>
+        Ouvir descrição
+      </button>
+
+      <button id="parar" class="secundario">
+        Parar áudio
+      </button>
+    </section>
+
+    <section class="daltonismo">
+      <h2>Ajuste de cores</h2>
+      <p class="ajuda-ampliacao">
+        Personalize as cores para facilitar a visualização.
+      </p>
+
+      <label for="modoDaltonismo">Escolha o tipo de ajuste:</label>
+
+      <select id="modoDaltonismo">
+        <option value="nenhum">Sem filtro</option>
+        <option value="protanopia">Protanopia</option>
+        <option value="deuteranopia">Deuteranopia</option>
+        <option value="tritanopia">Tritanopia</option>
+        <option value="personalizado">Personalizar cores</option>
+      </select>
+
+      <div id="coresPersonalizadas" hidden>
+        <label for="corOriginal">Cor que você confunde:</label>
+        <input type="color" id="corOriginal" value="#ff0000">
+
+        <label for="corSubstituta">Cor alternativa:</label>
+        <input type="color" id="corSubstituta" value="#00aaff">
+      </div>
+
+      <button id="aplicarDaltonismo" class="principal">
+        Aplicar ajuste de cores
+      </button>
+
+      <button id="limparDaltonismo" class="secundario">
+        Remover filtro
+      </button>
+
+      <p id="statusDaltonismo" role="status"></p>
+    </section>
+
+    <section class="destaque-regiao">
+      <h2>Destacar parte da tela</h2>
+
+      <p class="ajuda-ampliacao">
+        Escolha uma parte da página para destacá-la.
+      </p>
+
+      <button id="selecionarRegiao" class="principal">
+        Selecionar região
+      </button>
+
+      <button id="removerDestaqueRegiao" class="secundario">
+        Remover destaque
+      </button>
+
+      <p id="statusRegiao" role="status"></p>
+    </section>
+
+       <section class="feedback">
+  <h2>Feedback e sugestões</h2>
+
+  <p>
+    Conte-nos sua experiência com o AcessiVision ou sugira uma melhoria.
+  </p>
+
+  <form id="feedbackForm">
+    <label for="feedbackCategoria">Tipo de feedback:</label>
+    <select id="feedbackCategoria" required>
+      <option value="">Selecione uma opção</option>
+      <option value="sugestao">Sugestão</option>
+      <option value="problema">Problema</option>
+      <option value="elogio">Elogio</option>
+    </select>
+
+    <label for="feedbackMensagem">Mensagem:</label>
+    <textarea
+      id="feedbackMensagem"
+      rows="4"
+      maxlength="2000"
+      required
+      placeholder="Escreva seu feedback aqui..."
+    ></textarea>
+
+    <div class="identificacao-feedback">
+      <label class="opcao-identificacao" for="identificarFeedback">
+        <input type="checkbox" id="identificarFeedback">
+        Quero me identificar (opcional)
+      </label>
+
+      <div id="campoContatoFeedback" hidden>
+        <label for="contatoFeedback">E-mail ou telefone:</label>
+        <input
+          type="text"
+          id="contatoFeedback"
+          maxlength="150"
+          autocomplete="email"
+          placeholder="Digite seu e-mail ou telefone"
+        >
+        <small>Seu contato será usado somente para responder ao feedback.</small>
+      </div>
+    </div>
+
+    <button type="submit" id="enviarFeedback" class="principal">
+      Enviar feedback
+    </button>
+
+    <p id="statusFeedback" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+    <footer>
+      <p>AcessiVision • Inclusão digital</p>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
